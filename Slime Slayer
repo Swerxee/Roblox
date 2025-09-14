@@ -1,0 +1,20 @@
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/xHeptc/Kavo-UI-Library/main/source.lua"))()
+local Window = Library.CreateLib("Slime Slayers | By Swerxee", "Sentinel")
+
+local Tab1 = Window:NewTab("Main")
+local Section1 = Tab1:NewSection("Player")
+
+Section1:NewButton("Infinity Gold", "Yeaaa Boiii", function()
+    local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+    local BuyChest = ReplicatedStorage.packages._Index["sleitnick_knit@1.5.1"].knit.Services.VaultMasterService.RF.BuyChest
+
+    BuyChest:InvokeServer(
+    "DefaultChest",
+    -math.huge
+)
+end)
+
+Section1:NewKeybind("Hide UI", "", Enum.KeyCode.F, function()
+	Library:ToggleUI()
+end)
